@@ -18,12 +18,10 @@ Every setting is in **PC SETTINGS › MODS › Difficulty Tweaks**, and each one
 
 ## Installing
 
-1. Download the latest `difficulty-tweaks-vX.Y.Z.zip` from [Releases](../../releases).
+1. Download the latest release zip from [Releases](../../releases).
 2. In the Burnout 3 Native launcher, go to **Mods → Open mods folder**.
 3. Unzip the download there, so you have a `difficulty-tweaks` folder in the mods folder.
 4. Back in the launcher, press **Look again**, turn the mod on, and approve it when asked.
-
-To build it yourself instead, use the port's SDK (`sdk/build_windows.cmd`) on the folder containing `mod.ini` and `src`.
 
 ---
 
@@ -258,6 +256,14 @@ Wreck 3 in a Race (2 survivable): out
 - **A good first try:** Wreck Limit 2, Visual, Vanilla. Your car shows each wreck, and you get a clear warning before the one that ends it.
 - **For a real survival challenge:** Functional + Heavy or Severe, with Wall Grind Drains Boost on Standard and the Health HUD on Detailed.
 - **Severity Apply to Road Rage** makes Road Rage much harder at Heavy and Severe. Try it once you're comfortable with the rest.
+
+---
+
+## Also by Zezacle
+
+- **[Paradise Boost](https://github.com/Zezacle/b3native-paradise-boost):** Cars earn and use boost their own way, with three boost types: Stunt, Speed and Aggression. *(In development.)*
+- **[Relentless Road Rage](https://github.com/Zezacle/b3native-relentless-road-rage):** After scoring Gold in World Tour Road Rage events, earn extra time per Takedown or remove the clock entirely.
+- **[Shutup Stryker](https://github.com/Zezacle/b3native-shutup-stryker):** CrashFM DJ Stryker stops interrupting the bops.
 
 ---
 
