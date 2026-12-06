@@ -5,9 +5,9 @@
 
 > This was vibe-coded with Claude. I understand if you just threw up a little.
 
-Makes Burnout 3 harder. Limit how many times you can wreck, make crashes and rival hits wear your car down, and make grinding along walls cost you boost.
+Makes Burnout 3 harder. Limit how many times you can wreck, make crashes and rival hits wear your car down, and tighten up boost: burn it faster, cap your bar, shrink takedown rewards, make grinding along walls cost you, take away Aftertouch steering, and limit restarts in Grand Prix events.
 
-Every setting is in **PC SETTINGS › MODS › Difficulty Tweaks**, and each one works on its own: turn on only the parts you want.
+Every setting is in **PC SETTINGS › MODS › Difficulty Tweaks**, and each one works on its own: turn on only the parts you want. Out of the box, every setting is at the game's own behaviour, so nothing changes until you choose.
 
 ---
 
@@ -30,6 +30,7 @@ Every setting is in **PC SETTINGS › MODS › Difficulty Tweaks**, and each one
 - **World Tour** and **Single Events**, for one player.
 - **Split screen** Races and Road Rage, for two players. Each player has their own wreck count, damage, toasts and Health HUD.
 - **Event types:** Races (including Face-Offs), Eliminators, Burning Laps (and Single Event Time Attack, which plays the same way) and Road Rage.
+- **Boost settings** apply to the human players' boost bars only. Rivals keep the game's own boost.
 - **Crash events and online play are never changed.**
 - This mod changes gameplay, so the port keeps your ghosts and best times from runs with it in a separate folder. World Tour progress and medals still count as normal.
 
@@ -39,11 +40,16 @@ Every setting is in **PC SETTINGS › MODS › Difficulty Tweaks**, and each one
 
 | Setting | Options | Default |
 |---|---|---|
-| Wreck Limit | Off, Wreckless, 1, 2, 3 | 2 |
-| Visual/Functional Damage | Off, Visual, Functional | Visual |
+| Wreck Limit | Off, Wreckless, 1, 2, 3 | Off |
+| Visual/Functional Damage | Off, Visual, Functional | Off |
 | Damage Severity | Light, Vanilla, Heavy, Severe | Vanilla |
 | Severity Apply to Road Rage | Off, On | Off |
-| Wall Grind Drains Boost | Off, Light, Standard | Off |
+| Disable Aftertouch Control | Off, On | Off |
+| Boost Burn Rate | 50%, 67%, 100%, 133%, 150%, 200% | 100% |
+| Boost Segments | 4, 3, 2, 1 | 4 |
+| Takedown Rewards | 100%, 75%, 50%, 25%, 0% | 100% |
+| Wall Grind Drains Boost | Off, 50%, 100% | Off |
+| Limited GP Restarts | Off, 0, 1, 2 | Off |
 | Health HUD | Off, Simple, Detailed | Off |
 | Debug Mode | Off, Log Only, Log + HUD | Off |
 
@@ -71,6 +77,7 @@ The number is how many wrecks you **survive**. The next wreck takes you out of t
 | Event | Result |
 |---|---|
 | Race, Face-Off | You are out of the race, with no finishing place and **no medal**. |
+| Grand Prix race | As a Race, and the race counts as a **DNF**: you score last place's points, and every car that finished behind you scores one place higher. |
 | Burning Lap | The lap ends with no time and **no medal**. |
 | Eliminator | You are eliminated, exactly as the game eliminates the last car on a lap. The medal is the game's own result. |
 | Road Rage | Your car is wrecked, the game's normal ending. The medal your takedowns earned is kept. |
@@ -175,6 +182,17 @@ The DAMAGE CRITICAL toast (Visual Light and Vanilla) appears in the game's own t
 
 ---
 
+## Disable Aftertouch Control
+
+*Disable controlling your car after a wreck.*
+
+- **On:** once you wreck, the stick and d-pad no longer steer your car. Where it lands is up to the crash.
+- **The Aftertouch button still works:** holding it still gives you slow motion.
+- **Off** (default): Aftertouch works as normal.
+- Works in all the covered events, including Road Rage and split screen. Crash events keep their steering.
+
+---
+
 ## No Wreck Limit
 
 With Wreck Limit set to Off, the other settings still work.
@@ -188,25 +206,88 @@ With Wreck Limit set to Off, the other settings still work.
 | Heavy | 94 %, then 30 points less each wreck, down to 5 %. |
 | Severe | 85 %, then 30 points less each wreck, down to 5 %. |
 
-- **Functional damage** works as above, with health never dropping below 5 %. In a Race or Eliminator, a crash while you're at Damage Critical (below 10 %) takes you out of the event, as in Road Rage.
+- **Functional damage** works as above, with health never dropping below 5 %. In a Race or Eliminator, a crash while you're at Damage Critical (below 10 %) takes you out of the event, as in Road Rage. In a Grand Prix that's a DNF too, scored as last place.
 - **Road Rage** plays exactly as normal.
 - **The Health HUD** shows your health only.
 
 ---
 
-## Wall Grind Drains Boost
+## Boost
 
-*Grinding against walls drains boost. Light: 50% Boost Burn Rate. Standard: 100% Boost Burn Rate.*
+### Boost Burn Rate
+
+*Adjust how fast Boost is expended. Higher percentage is more punishing.*
+
+| Option | A full bar lasts |
+|---|---|
+| 50% | Twice as long |
+| 67% | 1.5 times as long |
+| 100% (default) | As normal |
+| 133% | Three quarters as long |
+| 150% | Two thirds as long |
+| 200% | Half as long |
+
+### Boost Segments
+
+*Limit how many Boost Segments you can earn.*
+
+| Option | Your bar |
+|---|---|
+| 4 (default) | The game's normal maximum: takedowns extend the bar up to 4 segments. |
+| 3 | Grows to 3 segments at most. |
+| 2 | Grows to 2 segments at most. |
+| 1 | Never grows: always the starting bar. |
+
+Takedowns still pay boost when your bar can't grow any more.
+
+### Takedown Rewards
+
+*How much boost is earned from Takedowns as a percentage of a 4 segment bar, so 25% = 1 segment.*
+
+| Option | Each Takedown gives |
+|---|---|
+| 100% (default) | The game's normal reward: a full bar. |
+| 75% | 3 segments' worth of boost |
+| 50% | 2 segments' worth |
+| 25% | 1 segment's worth |
+| 0% | No boost |
+
+- Boost is always capped at your bar's current size, so on a smaller bar a big reward still just fills it.
+- Takedowns still extend your bar (up to your Boost Segments limit), whatever this is set to.
+
+### Wall Grind Drains Boost
+
+*Drains your boost when wall grinding. Percentage based on your set Boost Burn Rate.*
 
 | Option | Effect |
 |---|---|
 | Off (default) | Walls never cost boost. |
-| Light | Grinding drains boost at half the speed boosting uses it. |
-| Standard | Grinding drains boost as fast as boosting uses it. |
+| 50% | Grinding drains boost at half your Boost Burn Rate. |
+| 100% | Grinding drains boost at your full Boost Burn Rate. |
 
 - Only while riding or grinding along a wall for a quarter of a second or more, at **50 mph or faster**.
-- Boosting while you grind drains your bar faster still (with Standard, twice as fast).
+- Boosting while you grind drains your bar faster still (at 100%, twice as fast).
 - Works in all the covered events, including Road Rage, whatever the damage settings.
+
+---
+
+## Limited GP Restarts
+
+*Limit number of race restarts you're allowed in GP events.*
+
+| Option | Race restarts per Grand Prix |
+|---|---|
+| Off (default) | As many as you like, as normal. |
+| 0 | None after the first race. |
+| 1, 2 | That many, shared across every race after the first. |
+
+- **The first race is free.** Restart it as often as you like, since that's no different from going back to the menu and starting again.
+- **From the second race on, every restart counts,** and the count lasts the rest of the Grand Prix. Use your restarts in race 2 and you have none left for the ones after it.
+- **Restarting the whole Grand Prix is always allowed.** It takes you back to the first race with no points, and your restarts are back to full.
+- **With none left,** answering Yes to "restart race?" in the pause menu takes you back to the pause menu, and **NO RESTARTS LEFT** appears on screen. On the end-of-race menu, Restart Race does nothing. Pick another option to carry on.
+- **The port's Instant Restart** (Select + Start) follows the same rule: with none left, it leaves you on the pause menu.
+- **Your restarts left** show near the top of the screen for a few seconds as each race after the first starts.
+- Only Grand Prix events are affected. Restarting any other event works as normal.
 
 ---
 
@@ -247,6 +328,9 @@ Example log lines:
 Wreck 1 in a Race: 1 more survivable
 Wreck 2 in a Race: last life, Damage Critical (shown)
 Wreck 3 in a Race (2 survivable): out
+GP race 2 of 3: 1 of 1 restarts left
+GP restart 1 of 1 used (race 2 of 3)
+GP restart refused (pause menu): 1 of 1 used (race 3 of 3)
 ```
 
 ---
@@ -254,7 +338,9 @@ Wreck 3 in a Race (2 survivable): out
 ## Tips
 
 - **A good first try:** Wreck Limit 2, Visual, Vanilla. Your car shows each wreck, and you get a clear warning before the one that ends it.
-- **For a real survival challenge:** Functional + Heavy or Severe, with Wall Grind Drains Boost on Standard and the Health HUD on Detailed.
+- **Tighter boost:** Boost Burn Rate 133%, Boost Segments 3 and Takedown Rewards 50%. Boost still matters, but you can't live on it.
+- **Make every race count:** Limited GP Restarts on 1. One bad race after the first is forgivable, two are not.
+- **For a real survival challenge:** Functional + Heavy or Severe, Boost Burn Rate 150%, Wall Grind Drains Boost on 100% and the Health HUD on Detailed.
 - **Severity Apply to Road Rage** makes Road Rage much harder at Heavy and Severe. Try it once you're comfortable with the rest.
 
 ---
